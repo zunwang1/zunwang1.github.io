@@ -27,36 +27,91 @@
 			background: #555;
 		}
 		@media (max-width: 520px) {
-			#more-papers td {
+			table.pub td {
 				padding: 8px !important;
 			}
-			#more-papers td:first-child {
+			table.pub td:first-child {
 				width: 34% !important;
 			}
-			#more-papers td:last-child {
+			table.pub td:last-child {
 				width: 66% !important;
 			}
-			#more-papers img {
+			table.pub img {
 				width: 120px !important;
 				height: auto !important;
 				max-width: 100%;
 			}
 		}
+
+		.pub-group {
+			margin: 18px 20px 0 20px;
+			font-size: 15px;
+			font-weight: 700;
+			color: #444;
+			border-bottom: 1px solid #ddd;
+			padding-bottom: 4px;
+		}
+		.pub-year {
+			margin: 14px 20px 0 20px;
+			font-size: 15px;
+			font-weight: 700;
+			color: #888;
+		}
+		p.tldr {
+			margin: 6px 0 0 0;
+			color: #555;
+			font-size: 14px;
+		}
+		.topic-bar {
+			margin-top: 10px;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+		.topic-btn {
+			font: inherit;
+			font-size: 13px;
+			padding: 4px 10px;
+			border: 1px solid #ccc;
+			border-radius: 14px;
+			background: #fff;
+			color: #333;
+			cursor: pointer;
+		}
+		.topic-btn span {
+			color: #999;
+			margin-left: 2px;
+		}
+		.topic-btn.active {
+			background: #1772d0;
+			border-color: #1772d0;
+			color: #fff;
+		}
+		.topic-btn.active span {
+			color: #dbe9f8;
+		}
 	</style>
 	<script>
-		function toggleAllPapers() {
-			var more = document.getElementById('more-papers');
-			var link = document.getElementById('toggle-all-papers');
-			if (!more || !link) return;
-			var shouldShow = (more.style.display === 'none' || more.style.display === '');
-			if (shouldShow) {
-				more.style.display = 'block';
-				link.textContent = '[show selected]';
-			} else {
-				more.style.display = 'none';
-				link.textContent = '[show more]';
-			}
-		}
+		document.addEventListener('DOMContentLoaded', function () {
+			var btns = document.querySelectorAll('.topic-btn');
+			var rows = document.querySelectorAll('#all-pubs table.pub');
+			var years = document.querySelectorAll('#all-pubs .pub-year');
+			btns.forEach(function (b) {
+				b.addEventListener('click', function () {
+					var t = b.getAttribute('data-topic');
+					btns.forEach(function (x) { x.classList.toggle('active', x === b); });
+					var shownYears = {};
+					rows.forEach(function (r) {
+						var show = t === 'all' || r.getAttribute('data-topics').split(' ').indexOf(t) >= 0;
+						r.style.display = show ? '' : 'none';
+						if (show) shownYears[r.getAttribute('data-year')] = true;
+					});
+					years.forEach(function (y) {
+						y.style.display = shownYears[y.getAttribute('data-year')] ? '' : 'none';
+					});
+				});
+			});
+		});
 	</script>
 </head>
 
@@ -70,7 +125,7 @@
               <p style="text-align:center">
                 <name>Zun Wang</name>
               </p>
-              <p>I'm a second-year CS Ph.D. student at UNC Chapel Hill, advised by <a href="https://www.cs.unc.edu/~mbansal/">Prof. Mohit Bansal</a>. I was a Master of Machine Learning and Computer Vision student at the Australian National University advised by <a href="http://users.cecs.anu.edu.au/~sgould/">Prof. Stephen Gould</a>.
+              <p>I'm a <s>first</s> <s>second</s> third-year CS Ph.D. student at UNC Chapel Hill, advised by <a href="https://www.cs.unc.edu/~mbansal/">Prof. Mohit Bansal</a>. I was a Master of Machine Learning and Computer Vision student at the Australian National University advised by <a href="http://users.cecs.anu.edu.au/~sgould/">Prof. Stephen Gould</a>.
                  Before that, I got my bachelor degree in applied mathematics from the University of Science and Technology of China.
               </p>
               <p style="color:#c62828;">
@@ -97,11 +152,12 @@
             <td style="padding:20px;width:100%;vertical-align:middle">
               <heading>Research</heading>
               <p>
-                <p style="margin-bottom: 5px;">My research goal is to build multimodal, generative, and embodied agents, with current interests in:</p>
+                <p style="margin-bottom: 5px;">My research aims to build video world models that simulate consistent, controllable, and interactive worlds in real time, and agents that learn to reason and act in them. It grows out of my earlier work in embodied AI.</p>
                 <ul style="margin-top: 0; padding-left: 20px;">
-                    <li>Interactive Video World Models</li>
-                    <li>Multimodal Understanding and Generation</li>
-                    <li>Multimodal Data Generation and Curation</li>
+                    <li><strong>World Models:</strong> learning interactive, persistent world simulators from video at scale.</li>
+                    <li><strong>Video Generation:</strong> controllable, efficient, and long-horizon generative modeling.</li>
+                    <li><strong>Multimodal Agents:</strong> agents that perceive, reason, and act in visual worlds.</li>
+                    <li><strong>Learning at Scale:</strong> data synthesis/curation and self-improvement/post-training for generative models and agents.</li>
                 </ul>
                 
               </p>
@@ -157,17 +213,15 @@
               * denotes equal contribution, † denotes project lead
             </p>
           </td>
-
         </tr>
       </tbody></table>
-
-      <table id="synchro" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-        <tr>
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <video src="images/synchro-teaser.mp4?v=4" poster="images/synchro-teaser.jpg?v=4" width="160" height="92" controls muted autoplay loop playsinline preload="metadata" aria-label="Synchro teaser: multiplayer generation and long rollouts"></video>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <papertitle>Synchro: Learning a Unified Video World Model with View-Time Autoregression</papertitle>
+      <p class="pub-group">World Models &amp; Video Generation</p>
+      <table class="pub" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <video src="images/synchro-teaser.mp4?v=4" poster="images/synchro-teaser.jpg?v=4" width="160" height="92" controls muted autoplay loop playsinline preload="metadata" aria-label="Synchro teaser: multiplayer generation and long rollouts"></video>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Synchro: Learning a Unified Video World Model with View-Time Autoregression</papertitle>
             <br>
             <strong>Zun Wang*†</strong>, <e>Yicong Hong*, Chongjian Ge, Jialu Li, Sihui Ji, Yidong Huang, Hao Tan, Yang Zhou, Mohit Bansal</e>
             <br>
@@ -176,18 +230,195 @@
             <a href="https://arxiv.org/abs/2612.04228">arXiv</a> /
             <a href="https://synchro-world-model.github.io/blog/index.html">blog</a> /
             <a href="https://synchro-world-model.github.io/#contents">gallery</a>
-          </td>
-        </tr>
-      </tbody></table>
-
-      <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <p class="tldr">A real-time video world model where multiple players explore one shared world in sync, starting from an image or a video.</p>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
         <td style="padding:20px;width:25%;vertical-align:middle">
           <div>
                 <video src="https://zhangyuejoslin.github.io/images/anchorweaver_teaser.mp4" width="160" height="100" controls muted autoplay loop></video>
           </div>
         </td>
         <td style="padding:20px;width:75%;vertical-align:middle">
-            <papertitle>AnchorWeave: World-Consistent Video Generation with Retrieved Local Spatial Memories</papertitle>
+          <papertitle>AnchorWeave: World-Consistent Video Generation with Retrieved Local Spatial Memories</papertitle>
+            <br>
+            <strong>Zun Wang</strong>, <e>Han Lin, Jaehong Yoon, Jaemin Cho, Yue Zhang, Mohit Bansal</e>
+            <br>
+          <em>ECCV, 2026</em>
+          <br>
+          <a href="https://arxiv.org/abs/2602.14941">paper</a> /
+          <a href="https://github.com/wz0919/AnchorWeave">code</a> /
+          <a href="https://zunwang1.github.io/AnchorWeave">project page</a>
+          <p class="tldr">Keeps long generated videos consistent with the world by retrieving local spatial memories.</p>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+                <!-- <img src='images/srdf.png' width="160" height="100"> -->
+                <video src="images/epic.mp4" width="160" height="100" controls muted autoplay loop></video>
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>EPiC: Efficient Video Camera Control Learning with Precise Anchor-Video Guidance</papertitle>
+            <br>
+            <strong>Zun Wang</strong>, <e>Jaemin Cho, Jialu Li, Han Lin, Jaehong Yoon, Yue Zhang, Mohit Bansal</e>
+            <br>
+          <em>ICML 2026</em>
+          <br>
+          <a href="http://arxiv.org/abs/2505.21876">paper</a> /
+          <a href="https://github.com/wz0919/EPiC">code</a> /
+          <a href="https://zunwang1.github.io/Epic">project page</a>
+          <p class="tldr">Efficient and precise camera control for video generation, guided by anchor videos.</p>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+                <video src="images/phymotion.mp4" width="160" height="100" controls muted autoplay loop></video>
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>PhyMotion: Structured 3D Motion Reward for Physics-Grounded Human Video Generation</papertitle>
+            <br>
+            Yidong Huang*, <strong>Zun Wang*</strong>, <e>Han Lin, Dong-Ki Kim, Shayegan Omidshafiei, Jaehong Yoon, Jaemin Cho, Yue Zhang, Mohit Bansal</e>
+            <br>
+          <em>NeurIPS, 2026</em>
+          <br>
+          <a href="https://arxiv.org/abs/2605.14269">paper</a> /
+          <a href="https://github.com/h6kplus/PhyMotion">code</a> /
+          <a href="https://phy-motion.github.io/">project page</a>
+          <p class="tldr">Structured 3D motion rewards for physics-grounded human video generation.</p>
+        </td>
+      </tr></tbody></table>
+      <p class="pub-group">Multimodal Agents</p>
+      <table class="pub" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <img src='images/videocos.jpg' width="160" height="100" style="object-fit:contain;">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>VideoCoS: When Do Executable World States Help Video Reasoning and Generation?</papertitle>
+          <br>
+          Shoubin Yu*, Daeun Lee*, <strong>Zun Wang</strong>, Han Lin, Yue Zhang, Mohit Bansal
+          <br>
+          <em>Preprint, 2026</em>
+          <br>
+          <a href="https://arxiv.org/abs/2611.35375">paper</a> / <a href="https://videocos.github.io/">project page</a>
+          <p class="tldr">Coding agents turn a video into an executable scene program, then query it to reason and edit it to generate.</p>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <img src='images/mirl.png' width="160" height="100" style="object-fit:contain;">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>MiRL: Error-Targeted Reinforcement Learning for Correcting Terminal Agent Misbehaviors</papertitle>
+          <br>
+          Runchu Tian, Zaid Khan, <strong>Zun Wang</strong>, Justin Chih-Yao Chen, Mohit Bansal
+          <br>
+          <em>Preprint, 2026</em>
+          <br>
+          <a href="https://arxiv.org/abs/2610.35697">paper</a> / <a href="https://github.com/runchu-tian/MiRL">code</a>
+          <p class="tldr">Error-targeted RL that starts rollouts at the steps where terminal agents misbehave.</p>
+        </td>
+      </tr></tbody></table>
+      <p class="pub-group">Embodied AI &amp; Scalable Data</p>
+      <table class="pub" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+                <img src='images/sid.png' width="160" height="100">
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Learning Goal-Oriented Language-Guided Navigation with Self-Improving Demonstrations at Scale</papertitle>
+            <br>
+            Songze Li*, <strong>Zun Wang*†</strong>, <e>Gengze Zhou, Jialu Li, Xiangyu Zeng, Limin Wang, Yu Qiao, Qi Wu, Mohit Bansal, Yi Wang</e>
+            <br>
+          <em>ECCV, 2026</em>
+          <br>
+          <a href="https://arxiv.org/pdf/2509.24910">paper</a> /
+          <a href="https://github.com/OpenGVLab/SID-VLN">code</a>
+          <p class="tldr">Self-improving demonstrations that scale goal-oriented navigation learning.</p>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+                <img src='images/srdf.png' width="160" height="100">
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Bootstrapping Language-Guided Navigation Learning with Self-Refining Data Flywheel</papertitle>
+            <br>
+            <strong>Zun Wang</strong>, <e>Jialu Li, Yicong Hong, Songze Li, Kunchang Li, Shoubin Yu, Yi Wang, Yu Qiao, Yali Wang, Mohit Bansal, Limin Wang</e>
+            <br>
+          <em>ICLR, 2025</em>
+          <br>
+          <a href="https://arxiv.org/pdf/2412.08467">paper</a> /
+          <a href="https://github.com/wz0919/VLN-SRDF">code</a>
+          <p class="tldr">A self-refining data flywheel for navigation data; the first agent to surpass human performance on R2R.</p>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+            <img src='images/scalevln.jpg' width="160" height="100">
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Scaling Data Generation in Vision-and-Language Navigation</papertitle>
+          <br>
+          <strong>Zun Wang*</strong>, <e>Jialu Li*, Yicong Hong*†, Yi Wang, Qi Wu, Mohit Bansal, Stephen Gould, Hao Tan, Yu Qiao</e>
+          <br>
+          <em>ICCV</em>, 2023, <font color="#FF0000"><strong>Oral presentation (1.9%)</strong></font> </em>
+          <br>
+          <a href="https://arxiv.org/pdf/2307.15644">paper</a> /
+          <a href="https://github.com/wz0919/ScaleVLN">code</a> /
+          <a href="https://scalevln.github.io/">project page</a>
+          <p class="tldr">Scales vision-and-language navigation data generation across over a thousand photorealistic environments.</p>
+        </td>
+      </tr></tbody></table>
+
+      <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+          <tr>
+          <td style="padding:20px 20px 0 20px;width:100%;vertical-align:middle">
+            <heading>All Publications</heading>
+            <div class="topic-bar">
+              <button class="topic-btn active" data-topic="all">All <span>30</span></button>
+              <button class="topic-btn" data-topic="wm">World Models &amp; Video Generation <span>11</span></button>
+              <button class="topic-btn" data-topic="agent">Multimodal Agents &amp; Reasoning <span>8</span></button>
+              <button class="topic-btn" data-topic="embodied">Embodied AI <span>12</span></button>
+              <button class="topic-btn" data-topic="video">Video Understanding <span>4</span></button>
+            </div>
+          </td>
+        </tr>
+      </tbody></table>
+      <div id="all-pubs">
+      <p class="pub-year" data-year="2026">2026</p>
+      <table class="pub" data-topics="wm" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <video src="images/synchro-teaser.mp4?v=4" poster="images/synchro-teaser.jpg?v=4" width="160" height="92" controls muted autoplay loop playsinline preload="metadata" aria-label="Synchro teaser: multiplayer generation and long rollouts"></video>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Synchro: Learning a Unified Video World Model with View-Time Autoregression</papertitle>
+            <br>
+            <strong>Zun Wang*†</strong>, <e>Yicong Hong*, Chongjian Ge, Jialu Li, Sihui Ji, Yidong Huang, Hao Tan, Yang Zhou, Mohit Bansal</e>
+            <br>
+            <em>Adobe Research Tech Report, 2026</em>
+            <br>
+            <a href="https://arxiv.org/abs/2612.04228">arXiv</a> /
+            <a href="https://synchro-world-model.github.io/blog/index.html">blog</a> /
+            <a href="https://synchro-world-model.github.io/#contents">gallery</a>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="wm" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+                <video src="https://zhangyuejoslin.github.io/images/anchorweaver_teaser.mp4" width="160" height="100" controls muted autoplay loop></video>
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>AnchorWeave: World-Consistent Video Generation with Retrieved Local Spatial Memories</papertitle>
             <br>
             <strong>Zun Wang</strong>, <e>Han Lin, Jaehong Yoon, Jaemin Cho, Yue Zhang, Mohit Bansal</e>
             <br>
@@ -197,11 +428,8 @@
           <a href="https://github.com/wz0919/AnchorWeave">code</a> /
           <a href="https://zunwang1.github.io/AnchorWeave">project page</a>
         </td>
-      </tr>
-      <tr>
-      </tbody></table>
-
-      <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+      </tr></tbody></table>
+      <table class="pub" data-topics="wm" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
         <td style="padding:20px;width:25%;vertical-align:middle">
           <div>
                 <!-- <img src='images/srdf.png' width="160" height="100"> -->
@@ -209,7 +437,7 @@
           </div>
         </td>
         <td style="padding:20px;width:75%;vertical-align:middle">
-            <papertitle>EPiC: Efficient Video Camera Control Learning with Precise Anchor-Video Guidance</papertitle>
+          <papertitle>EPiC: Efficient Video Camera Control Learning with Precise Anchor-Video Guidance</papertitle>
             <br>
             <strong>Zun Wang</strong>, <e>Jaemin Cho, Jialu Li, Han Lin, Jaehong Yoon, Yue Zhang, Mohit Bansal</e>
             <br>
@@ -219,18 +447,15 @@
           <a href="https://github.com/wz0919/EPiC">code</a> /
           <a href="https://zunwang1.github.io/Epic">project page</a>
         </td>
-      </tr>
-      <tr>
-      </tbody></table>
-
-      <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+      </tr></tbody></table>
+      <table class="pub" data-topics="wm" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
         <td style="padding:20px;width:25%;vertical-align:middle">
           <div>
                 <video src="images/phymotion.mp4" width="160" height="100" controls muted autoplay loop></video>
           </div>
         </td>
         <td style="padding:20px;width:75%;vertical-align:middle">
-            <papertitle>PhyMotion: Structured 3D Motion Reward for Physics-Grounded Human Video Generation</papertitle>
+          <papertitle>PhyMotion: Structured 3D Motion Reward for Physics-Grounded Human Video Generation</papertitle>
             <br>
             Yidong Huang*, <strong>Zun Wang*</strong>, <e>Han Lin, Dong-Ki Kim, Shayegan Omidshafiei, Jaehong Yoon, Jaemin Cho, Yue Zhang, Mohit Bansal</e>
             <br>
@@ -240,18 +465,15 @@
           <a href="https://github.com/h6kplus/PhyMotion">code</a> /
           <a href="https://phy-motion.github.io/">project page</a>
         </td>
-      </tr>
-      <tr>
-      </tbody></table>
-
-      <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+      </tr></tbody></table>
+      <table class="pub" data-topics="wm" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
         <td style="padding:20px;width:25%;vertical-align:middle">
           <div>
                 <img src='images/beyond-copy-paste.png' width="160" height="100">
           </div>
         </td>
         <td style="padding:20px;width:75%;vertical-align:middle">
-            <papertitle>Beyond Copy-Paste: How Well Do Subject-Driven Video Models Understand Their Subjects?</papertitle>
+          <papertitle>Beyond Copy-Paste: How Well Do Subject-Driven Video Models Understand Their Subjects?</papertitle>
             <br>
             <strong>Zun Wang</strong>, <e>Kenan Deng, Daniel Blackburn, Linlin Lu, Junbang Liang, Yu Lou, Mohit Bansal, Shan Yang</e>
             <br>
@@ -262,18 +484,15 @@
           <a href="https://huggingface.co/datasets/ZunWang/Anchored_Evaluation">data</a> /
           <a href="https://zunwang1.github.io/AnchorEvaluation">project page</a>
         </td>
-      </tr>
-      <tr>
-      </tbody></table>
-
-      <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+      </tr></tbody></table>
+      <table class="pub" data-topics="wm" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
         <td style="padding:20px;width:25%;vertical-align:middle">
           <div>
                 <img src='images/dreamrunner2.png' width="160" height="100">
           </div>
         </td>
         <td style="padding:20px;width:75%;vertical-align:middle">
-            <papertitle>DreamRunner: Fine-grained Storytelling Video Generation with Retrieval-augmented Motion Adaptation</papertitle>
+          <papertitle>DreamRunner: Fine-grained Storytelling Video Generation with Retrieval-augmented Motion Adaptation</papertitle>
             <br>
             <strong>Zun Wang</strong>, <e>Jialu Li, Han Lin, Jaehong Yoon, Mohit Bansal</e>
             <br>
@@ -283,189 +502,50 @@
           <a href="https://github.com/wz0919/DreamRunner">code</a> /
           <a href="https://zunwang1.github.io/DreamRunner">project page</a>
         </td>
-      </tr>
-      <tr>
-      </tbody></table>
-
-      <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+      </tr></tbody></table>
+      <table class="pub" data-topics="agent wm" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
         <td style="padding:20px;width:25%;vertical-align:middle">
-          <div>
-                <img src='images/srdf.png' width="160" height="100">
-          </div>
+          <img src='images/videocos.jpg' width="160" height="100" style="object-fit:contain;">
         </td>
         <td style="padding:20px;width:75%;vertical-align:middle">
-            <papertitle>Bootstrapping Language-Guided Navigation Learning with Self-Refining Data Flywheel</papertitle>
-            <br>
-            <strong>Zun Wang</strong>, <e>Jialu Li, Yicong Hong, Songze Li, Kunchang Li, Shoubin Yu, Yi Wang, Yu Qiao, Yali Wang, Mohit Bansal, Limin Wang</e>
-            <br>
-          <em>ICLR, 2025</em>
+          <papertitle>VideoCoS: When Do Executable World States Help Video Reasoning and Generation?</papertitle>
           <br>
-          <a href="https://arxiv.org/pdf/2412.08467">paper</a> /
-          <a href="https://github.com/wz0919/VLN-SRDF">code</a>
-        </td>
-      </tr>
-      <tr>
-      </tbody></table>
-
-      <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-        <td style="padding:20px;width:25%;vertical-align:middle">
-          <div>
-                <img src='images/sid.png' width="160" height="100">
-          </div>
-        </td>
-        <td style="padding:20px;width:75%;vertical-align:middle">
-            <papertitle>Learning Goal-Oriented Language-Guided Navigation with Self-Improving Demonstrations at Scale</papertitle>
-            <br>
-            Songze Li*, <strong>Zun Wang*†</strong>, <e>Gengze Zhou, Jialu Li, Xiangyu Zeng, Limin Wang, Yu Qiao, Qi Wu, Mohit Bansal, Yi Wang</e>
-            <br>
-          <em>ECCV, 2026</em>
-          <br>
-          <a href="https://arxiv.org/pdf/2509.24910">paper</a> /
-          <a href="https://github.com/OpenGVLab/SID-VLN">code</a>
-        </td>
-      </tr>
-      <tr>
-      </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr>
-        <td style="padding:20px;width:25%;vertical-align:middle">
-          <div>
-            <img src='images/scalevln.jpg' width="160" height="100">
-          </div>
-        </td>
-        <td style="padding:20px;width:75%;vertical-align:middle">
-            <papertitle>Scaling Data Generation in Vision-and-Language Navigation</papertitle>
-          <br>
-          <strong>Zun Wang*</strong>, <e>Jialu Li*, Yicong Hong*†, Yi Wang, Qi Wu, Mohit Bansal, Stephen Gould, Hao Tan, Yu Qiao</e>
-          <br>
-          <em>ICCV</em>, 2023, <font color="#FF0000"><strong>Oral presentation (1.9%)</strong></font> </em>
-          <br>
-          <a href="https://arxiv.org/pdf/2307.15644">paper</a> /
-          <a href="https://github.com/wz0919/ScaleVLN">code</a> /
-          <a href="https://scalevln.github.io/">project page</a>
-        </td>
-      </tr>
-
-    </tr>
-  </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div>
-                <img src='images/traj_1.gif' width="160">
-              </div>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-                <papertitle>Bridging the Gap Between Learning in Discrete and Continuous Environments for Vision-and-Language Navigation</papertitle>
-              <br>
-              Yicong Hong*, <strong>Zun Wang*</strong>, Qi Wu, Stephen Gould
-              <br>
-              <em>CVPR</em>, 2022 </em>
-              <br>
-              <a href="https://arxiv.org/abs/2203.02764">paper</a> /
-              <a href="https://github.com/YicongHong/Discrete-Continuous-VLN">code</a>
-            </td>
-          </tr>
-
-        </tr>
-        </tbody></table>
-
-      <p style="padding:0 20px 20px 20px;">
-        <a id="toggle-all-papers" href="javascript:void(0)" onclick="toggleAllPapers()" style="color: #1772d0; text-decoration: none; font-weight: bold;">[full list]</a>
-      </p>
-      
-      <div id="more-papers" style="display:none;">
-      <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div>
-              <img src='images/survey.png' width="160" height="100">
-        </div>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
-          <papertitle>Vision-and-Language Navigation Today and Tomorrow: A Survey in the Era of Foundation Models</papertitle>
-        <br>
-        <a href="https://www.egr.msu.edu/~zhan1624/">Yue Zhang*</a>, <a href="https://mars-tin.github.io/">Ziqiao Ma*</a>, <a href="https://jialuli-luka.github.io/">Jialu Li<a>*, <a href="https://yanyuanqiao.github.io/">Yanyuan Qiao*</a>, <strong>Zun Wang*</strong> , <a href="https://web.eecs.umich.edu/~chaijy/">Joyce Chai</a>, <a href="http://qi-wu.me/">Qi Wu</a>, <a href="https://www.cs.unc.edu/~mbansal/">Mohit Bansal</a>, <a href="https://www.cse.msu.edu/~kordjams/">Parisa Kordjamshidi</a>
-        <br>
-        <em>TMLR, 2024</em>
-        <br>
-        <a href="https://arxiv.org/abs/2407.07035">paper</a> 
-      </td>
-    </tr>
-    <tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr>
-        <td style="padding:20px;width:25%;vertical-align:middle">
-          <img src='images/sketchverify.gif' width="160" height="100" style="object-fit:contain;">
-        </td>
-        <td style="padding:20px;width:75%;vertical-align:middle">
-          <papertitle>Planning with Sketch-Guided Verification for Physics-Aware Video Generation</papertitle>
-          <br>
-          Yidong Huang, <strong>Zun Wang</strong>, Han Lin, Dong-Ki Kim, Shayegan Omidshafiei, Jaehong Yoon, Yue Zhang, Mohit Bansal
-          <br>
-          <em>Preprint, 2025</em>
-          <br>
-          <a href="https://arxiv.org/abs/2511.17450">paper</a> / <a href="https://github.com/h6kplus/SketchVerify">code</a> / <a href="https://sketchverify.github.io/">project page</a>
-        </td>
-      </tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr>
-        <td style="padding:20px;width:25%;vertical-align:middle">
-          <img src='images/deer3d.png' width="160" height="100" style="object-fit:contain;">
-        </td>
-        <td style="padding:20px;width:75%;vertical-align:middle">
-          <papertitle>Error-Driven Scene Editing for 3D Grounding in Large Language Models</papertitle>
-          <br>
-          Yue Zhang, <strong>Zun Wang</strong>, Han Lin, Jialu Li, Jianing Yang, Yonatan Bitton, Idan Szpektor, Mohit Bansal
-          <br>
-          <em>ECCV, 2026</em>
-          <br>
-          <a href="https://arxiv.org/abs/2511.14086">paper</a> / <a href="https://github.com/zhangyuejoslin/Deer-3D">code</a>
-        </td>
-      </tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr>
-        <td style="padding:20px;width:25%;vertical-align:middle">
-          <img src='images/spatialuncertain.png' width="160" height="100" style="object-fit:contain;">
-        </td>
-        <td style="padding:20px;width:75%;vertical-align:middle">
-          <papertitle>Seeing Isn't Knowing: Do VLMs Know When Not to Answer Spatial Questions (and Why)?</papertitle>
-          <br>
-          Yue Zhang, <strong>Zun Wang</strong>, Han Lin, Yonatan Bitton, Idan Szpektor, Mohit Bansal
+          Shoubin Yu*, Daeun Lee*, <strong>Zun Wang</strong>, Han Lin, Yue Zhang, Mohit Bansal
           <br>
           <em>Preprint, 2026</em>
           <br>
-          <a href="https://arxiv.org/abs/2605.30557">paper</a> / <a href="https://github.com/zhangyuejoslin/SpatialUncertain_code">code</a> / <a href="https://zhangyuejoslin.github.io/spatialuncertain/">project page</a>
+          <a href="https://arxiv.org/abs/2611.35375">paper</a> / <a href="https://videocos.github.io/">project page</a>
         </td>
-      </tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr>
+      </tr></tbody></table>
+      <table class="pub" data-topics="agent" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
         <td style="padding:20px;width:25%;vertical-align:middle">
-          <img src='images/vco.png' width="160" height="100" style="object-fit:contain;">
+          <img src='images/mirl.png' width="160" height="100" style="object-fit:contain;">
         </td>
         <td style="padding:20px;width:75%;vertical-align:middle">
-          <papertitle>V-Co: A Closer Look at Visual Representation Alignment via Co-Denoising</papertitle>
+          <papertitle>MiRL: Error-Targeted Reinforcement Learning for Correcting Terminal Agent Misbehaviors</papertitle>
           <br>
-          Han Lin, Xichen Pan, <strong>Zun Wang</strong>, Yue Zhang, Chu Wang, Jaemin Cho, Mohit Bansal
+          Runchu Tian, Zaid Khan, <strong>Zun Wang</strong>, Justin Chih-Yao Chen, Mohit Bansal
           <br>
-          <em>ECCV, 2026</em>
+          <em>Preprint, 2026</em>
           <br>
-          <a href="https://arxiv.org/abs/2603.16792">paper</a> / <a href="https://github.com/HL-hanlin/V-Co">code</a>
+          <a href="https://arxiv.org/abs/2610.35697">paper</a> / <a href="https://github.com/runchu-tian/MiRL">code</a>
         </td>
-      </tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr>
+      </tr></tbody></table>
+      <table class="pub" data-topics="agent wm" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <img src='images/representing-unseen.jpg' width="160" height="100" style="object-fit:contain;">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Representing the Unseen: Rethinking Visual Imagination for Spatial Reasoning</papertitle>
+          <br>
+          Zengqi Zhao*, <strong>Zun Wang*</strong>, Shoubin Yu, Mohit Bansal, Yue Zhang
+          <br>
+          <em>Preprint, 2026</em>
+          <br>
+          <a href="https://arxiv.org/abs/2610.37437">paper</a> / <a href="https://imagirep.github.io/">project page</a>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="agent wm" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
         <td style="padding:20px;width:25%;vertical-align:middle">
           <img src='images/avic.png' width="160" height="100" style="object-fit:contain;">
         </td>
@@ -478,28 +558,127 @@
           <br>
           <a href="https://arxiv.org/abs/2602.08236">paper</a> / <a href="https://github.com/Yui010206/Adaptive-Visual-Imagination-Control">code</a> / <a href="https://adaptive-visual-tts.github.io/">project page</a>
         </td>
-      </tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr>
+      </tr></tbody></table>
+      <table class="pub" data-topics="wm" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
         <td style="padding:20px;width:25%;vertical-align:middle">
-          <img src='images/analogical.png' width="160" height="100" style="object-fit:contain;">
+          <img src='images/vco.png' width="160" height="100" style="object-fit:contain;">
         </td>
         <td style="padding:20px;width:75%;vertical-align:middle">
-          <papertitle>Vision-and-Language Navigation with Analogical Textual Descriptions in LLMs</papertitle>
+          <papertitle>V-Co: A Closer Look at Visual Representation Alignment via Co-Denoising</papertitle>
           <br>
-          Yue Zhang, Tianyi Ma, <strong>Zun Wang</strong>, Yanyuan Qiao, Parisa Kordjamshidi
+          Han Lin, Xichen Pan, <strong>Zun Wang</strong>, Yue Zhang, Chu Wang, Jaemin Cho, Mohit Bansal
           <br>
-          <em>EMNLP, 2025</em>
+          <em>ECCV, 2026</em>
           <br>
-          <a href="https://aclanthology.org/2025.emnlp-main.759/">paper</a> / <a href="https://github.com/zhangyuejoslin/VLN-Analogical-Reasoning">code</a>
+          <a href="https://arxiv.org/abs/2603.16792">paper</a> / <a href="https://github.com/HL-hanlin/V-Co">code</a>
         </td>
-      </tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr>
+      </tr></tbody></table>
+      <table class="pub" data-topics="agent" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <img src='images/deer3d.png' width="160" height="100" style="object-fit:contain;">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Error-Driven Scene Editing for 3D Grounding in Large Language Models</papertitle>
+          <br>
+          Yue Zhang, <strong>Zun Wang</strong>, Han Lin, Jialu Li, Jianing Yang, Yonatan Bitton, Idan Szpektor, Mohit Bansal
+          <br>
+          <em>ECCV, 2026</em>
+          <br>
+          <a href="https://arxiv.org/abs/2511.14086">paper</a> / <a href="https://github.com/zhangyuejoslin/Deer-3D">code</a>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="agent" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <img src='images/spatialuncertain.png' width="160" height="100" style="object-fit:contain;">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Seeing Isn't Knowing: Do VLMs Know When Not to Answer Spatial Questions (and Why)?</papertitle>
+          <br>
+          Yue Zhang, <strong>Zun Wang</strong>, Han Lin, Yonatan Bitton, Idan Szpektor, Mohit Bansal
+          <br>
+          <em>Preprint, 2026</em>
+          <br>
+          <a href="https://arxiv.org/abs/2605.30557">paper</a> / <a href="https://github.com/zhangyuejoslin/SpatialUncertain_code">code</a> / <a href="https://zhangyuejoslin.github.io/spatialuncertain/">project page</a>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="embodied agent" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <img src='images/navgpt3.png' width="160" height="100" style="object-fit:contain;">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>NavGPT-3: Harnessing Context in a Hierarchical Navigation Runtime</papertitle>
+          <br>
+          Gengze Zhou, Yicong Hong, Jiazhao Zhang, Xunyi Zhao, Jian Zhou, Zixing Lei, <strong>Zun Wang</strong>, Chongyang Zhao, Xionghui Chen, Stephen Gould, Anton van den Hengel, Qi Wu
+          <br>
+          <em>Preprint, 2026</em>
+          <br>
+          <a href="https://arxiv.org/abs/2610.10787">paper</a> / <a href="https://metacognitionai.github.io/NavGPT3/">project page</a>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="embodied" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <img src='images/wedge.png' width="160" height="100" style="object-fit:contain;">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>From Failures to Learnable Worlds: Policy-Conditioned Environment Generation for Navigation Agents</papertitle>
+          <br>
+          Yue Zhang, Han Lin, <strong>Zun Wang</strong>, Yidong Huang, Zaid Khan, Mohit Bansal
+          <br>
+          <em>Preprint, 2026</em>
+          <br>
+          <a href="https://arxiv.org/abs/2610.19420">paper</a> / <a href="https://zhangyuejoslin.github.io/WEDGE/">project page</a>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="embodied" data-year="2026" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+                <img src='images/sid.png' width="160" height="100">
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Learning Goal-Oriented Language-Guided Navigation with Self-Improving Demonstrations at Scale</papertitle>
+            <br>
+            Songze Li*, <strong>Zun Wang*†</strong>, <e>Gengze Zhou, Jialu Li, Xiangyu Zeng, Limin Wang, Yu Qiao, Qi Wu, Mohit Bansal, Yi Wang</e>
+            <br>
+          <em>ECCV, 2026</em>
+          <br>
+          <a href="https://arxiv.org/pdf/2509.24910">paper</a> /
+          <a href="https://github.com/OpenGVLab/SID-VLN">code</a>
+        </td>
+      </tr></tbody></table>
+      <p class="pub-year" data-year="2025">2025</p>
+      <table class="pub" data-topics="wm" data-year="2025" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <img src='images/sketchverify.gif' width="160" height="100" style="object-fit:contain;">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Planning with Sketch-Guided Verification for Physics-Aware Video Generation</papertitle>
+          <br>
+          Yidong Huang, <strong>Zun Wang</strong>, Han Lin, Dong-Ki Kim, Shayegan Omidshafiei, Jaehong Yoon, Yue Zhang, Mohit Bansal
+          <br>
+          <em>Preprint, 2025</em>
+          <br>
+          <a href="https://arxiv.org/abs/2511.17450">paper</a> / <a href="https://github.com/h6kplus/SketchVerify">code</a> / <a href="https://sketchverify.github.io/">project page</a>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="embodied" data-year="2025" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+                <img src='images/srdf.png' width="160" height="100">
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Bootstrapping Language-Guided Navigation Learning with Self-Refining Data Flywheel</papertitle>
+            <br>
+            <strong>Zun Wang</strong>, <e>Jialu Li, Yicong Hong, Songze Li, Kunchang Li, Shoubin Yu, Yi Wang, Yu Qiao, Yali Wang, Mohit Bansal, Limin Wang</e>
+            <br>
+          <em>ICLR, 2025</em>
+          <br>
+          <a href="https://arxiv.org/pdf/2412.08467">paper</a> /
+          <a href="https://github.com/wz0919/VLN-SRDF">code</a>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="embodied" data-year="2025" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
         <td style="padding:20px;width:25%;vertical-align:middle">
           <img src='images/same.png' width="160" height="100">
         </td>
@@ -512,16 +691,45 @@
           <br>
           <a href="https://arxiv.org/abs/2412.05552">paper</a> / <a href="https://github.com/GengzeZhou/SAME">code</a>
         </td>
-      </tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div>
+      </tr></tbody></table>
+      <table class="pub" data-topics="embodied" data-year="2025" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <img src='images/analogical.png' width="160" height="100" style="object-fit:contain;">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Vision-and-Language Navigation with Analogical Textual Descriptions in LLMs</papertitle>
+          <br>
+          Yue Zhang, Tianyi Ma, <strong>Zun Wang</strong>, Yanyuan Qiao, Parisa Kordjamshidi
+          <br>
+          <em>EMNLP, 2025</em>
+          <br>
+          <a href="https://aclanthology.org/2025.emnlp-main.759/">paper</a> / <a href="https://github.com/zhangyuejoslin/VLN-Analogical-Reasoning">code</a>
+        </td>
+      </tr></tbody></table>
+      <p class="pub-year" data-year="2024">2024</p>
+      <table class="pub" data-topics="embodied" data-year="2024" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+              <img src='images/survey.png' width="160" height="100">
+        </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Vision-and-Language Navigation Today and Tomorrow: A Survey in the Era of Foundation Models</papertitle>
+        <br>
+        <a href="https://www.egr.msu.edu/~zhan1624/">Yue Zhang*</a>, <a href="https://mars-tin.github.io/">Ziqiao Ma*</a>, <a href="https://jialuli-luka.github.io/">Jialu Li<a>*, <a href="https://yanyuanqiao.github.io/">Yanyuan Qiao*</a>, <strong>Zun Wang*</strong> , <a href="https://web.eecs.umich.edu/~chaijy/">Joyce Chai</a>, <a href="http://qi-wu.me/">Qi Wu</a>, <a href="https://www.cs.unc.edu/~mbansal/">Mohit Bansal</a>, <a href="https://www.cse.msu.edu/~kordjams/">Parisa Kordjamshidi</a>
+        <br>
+        <em>TMLR, 2024</em>
+        <br>
+        <a href="https://arxiv.org/abs/2407.07035">paper</a>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="video" data-year="2024" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
               <img src='images/mvbench.png' width="160" height="100">
         </div>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
           <papertitle>MVBench: A Comprehensive Multi-Modal Video Understanding Benchmark</papertitle>
           <br>
           Kunchang Li, Yali Wang, Yinan He, Yizhuo Li, Yi Wang, Yi Liu, <strong>Zun Wang</strong>, Jilan Xu, Guo Chen, Ping Luo, Limin Wang, Yu Qiao
@@ -529,18 +737,15 @@
         <em>CVPR, 2024, </em> <font color="#FF0000"><strong>Highlight (3%)</strong></font> </em>
         <br>
         <a href="https://arxiv.org/abs/2311.17005">paper</a> / <a href="https://github.com/OpenGVLab/Ask-Anything">code</a>
-      </td>
-    </tr>
-    <tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="video" data-year="2024" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
               <img src='images/internvideo2.png' width="160" height="100">
         </div>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
           <papertitle>InternVideo2: Scaling Video Foundation Models for Multimodal Video Understanding</papertitle>
           <br>
           Yi Wang*, Kunchang Li*, Xinhao Li*, Jiashuo Yu*, Yinan He*, Guo Chen, Baoqi Pei, Rongkun Zheng, Jilan Xu, <strong>Zun Wang</strong>, Yansong Shi, Tianxiang Jiang, Songze Li, Hongjie Zhang, Yifei Huang, Yu Qiao, Yali Wang, Limin Wang
@@ -548,18 +753,15 @@
         <em>ECCV, 2024</em>
         <br>
         <a href="https://arxiv.org/abs/2403.15377">paper</a> / <a href="https://github.com/OpenGVLab/InternVideo">code</a>
-      </td>
-    </tr>
-    <tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="embodied agent" data-year="2024" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
               <img src='images/navgpt2.png' width="160" height="100">
         </div>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
           <papertitle>NavGPT-2: Unleashing Navigational Reasoning Capability for Large Vision-Language Models</papertitle>
           <br>
           Gengze Zhou, Yicong Hong, <strong>Zun Wang</strong>, Xin Eric Wang, Qi Wu
@@ -567,18 +769,15 @@
         <em>ECCV, 2024</em>
         <br>
         <a href="https://arxiv.org/abs/2407.12366">paper</a> / <a href="https://github.com/GengzeZhou/NavGPT-2">code</a>
-      </td>
-    </tr>
-    <tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <td style="padding:20px;width:25%;vertical-align:middle">
-        <div>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="embodied" data-year="2024" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
               <img src='images/etpnav.png' width="160" height="100">
         </div>
-      </td>
-      <td style="padding:20px;width:75%;vertical-align:middle">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
           <papertitle>ETPNav: Evolving Topological Planning for Vision-Language Navigation in Continuous Environments<br>
           </papertitle>
           <br>
@@ -587,69 +786,93 @@
         <em>TPAMI, 2024</em>
         <br>
         <a href="https://arxiv.org/abs/2304.03047">paper</a> / <a href="https://github.com/MarSaKi/ETPNav">code</a>
-      </td>
-    </tr>
-    <tr>
-    </tbody></table>
-
-    <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div>
+        </td>
+      </tr></tbody></table>
+      <p class="pub-year" data-year="2023">2023</p>
+      <table class="pub" data-topics="embodied" data-year="2023" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+            <img src='images/scalevln.jpg' width="160" height="100">
+          </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Scaling Data Generation in Vision-and-Language Navigation</papertitle>
+          <br>
+          <strong>Zun Wang*</strong>, <e>Jialu Li*, Yicong Hong*†, Yi Wang, Qi Wu, Mohit Bansal, Stephen Gould, Hao Tan, Yu Qiao</e>
+          <br>
+          <em>ICCV</em>, 2023, <font color="#FF0000"><strong>Oral presentation (1.9%)</strong></font> </em>
+          <br>
+          <a href="https://arxiv.org/pdf/2307.15644">paper</a> /
+          <a href="https://github.com/wz0919/ScaleVLN">code</a> /
+          <a href="https://scalevln.github.io/">project page</a>
+        </td>
+      </tr></tbody></table>
+      <p class="pub-year" data-year="2022">2022</p>
+      <table class="pub" data-topics="embodied" data-year="2022" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
+                <img src='images/traj_1.gif' width="160">
+              </div>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>Bridging the Gap Between Learning in Discrete and Continuous Environments for Vision-and-Language Navigation</papertitle>
+              <br>
+              Yicong Hong*, <strong>Zun Wang*</strong>, Qi Wu, Stephen Gould
+              <br>
+              <em>CVPR</em>, 2022 </em>
+              <br>
+              <a href="https://arxiv.org/abs/2203.02764">paper</a> /
+              <a href="https://github.com/YicongHong/Discrete-Continuous-VLN">code</a>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="video" data-year="2022" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
                 <img src='images/internvideo.png' width="160" height="100">
               </div>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-                <papertitle>InternVideo: General Video Foundation Models via Generative and Discriminative Learning                </papertitle>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>InternVideo: General Video Foundation Models via Generative and Discriminative Learning                </papertitle>
               <br>
               Yi Wang*, Kunchang Li*, Yizhuo Li*, Yinan He*, Bingkun Huang*, Zhiyu Zhao*, Hongjie Zhang*, Jilan Xu, Yi Liu, <strong>Zun Wang</strong>, Sen Xing, Guo Chen, Junting Pan, Yali Wang, Limin Wang, Yu Qiao
               <br>
               <em>Technical Report </em>, 2022 </em>
               <br>
               <a href="https://arxiv.org/abs/2212.03191">paper</a> / <a href="https://github.com/OpenGVLab/InternVideo">code</a>
-            </td>
-          </tr>
-
-        </tr>
-      </tbody></table>
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <img src='images/internvideo-ego4d.png' width="160" height="100" style="object-fit:contain;">
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <papertitle>InternVideo-Ego4D: A Pack of Champion Solutions to Ego4D Challenges</papertitle>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="video" data-year="2022" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <img src='images/internvideo-ego4d.png' width="160" height="100" style="object-fit:contain;">
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>InternVideo-Ego4D: A Pack of Champion Solutions to Ego4D Challenges</papertitle>
               <br>
               Guo Chen, Sen Xing, Zhe Chen, Yi Wang, Kunchang Li, Yizhuo Li, Yi Liu, Jiahao Wang, Yin-Dong Zheng, Bingkun Huang, Zhiyu Zhao, Junting Pan, Yifei Huang, <strong>Zun Wang</strong>, Jiashuo Yu, Yinan He, Hongjie Zhang, Tong Lu, Yali Wang, Limin Wang, Yu Qiao
               <br>
               <em>Technical Report, 2022</em>
               <br>
               <a href="https://arxiv.org/abs/2211.09529">paper</a> / <a href="https://github.com/OpenGVLab/EgoVideo/tree/main/eccv-2022">code</a>
-            </td>
-          </tr>
-        </tbody></table>
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div>
+        </td>
+      </tr></tbody></table>
+      <table class="pub" data-topics="embodied" data-year="2022" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody><tr>
+        <td style="padding:20px;width:25%;vertical-align:middle">
+          <div>
                 <img src='images/rxr-habitat-winner.jpg' width="160">
               </div>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-                <papertitle>1st Place Solutions for RxR-Habitat Vision-and-Language Navigation Competition (CVPR 2022)</papertitle>
+        </td>
+        <td style="padding:20px;width:75%;vertical-align:middle">
+          <papertitle>1st Place Solutions for RxR-Habitat Vision-and-Language Navigation Competition (CVPR 2022)</papertitle>
               <br>
               <e>Dong An*</e>, <strong>Zun Wang*</strong>, <e>Yangguang Li</e>, <e>Yi Wang</e>, <e>Yicong Hong</e>, <e>Yan Huang</e>, <e>Liang Wang</e>, <a href="https://amandajshao.github.io/">Jing Shao</a>
               <br>
               <em>Technical Report </em>, 2022 </em>
               <br>
-              <a href="https://arxiv.org/pdf/2206.11610.pdf">paper</a> 
-            </td>
-          </tr>
-        </tr>
-    </tbody></table>
+              <a href="https://arxiv.org/pdf/2206.11610.pdf">paper</a>
+        </td>
+      </tr></tbody></table>
       </div>
+
 
 </html>
 
