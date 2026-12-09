@@ -90,27 +90,59 @@
 		.topic-btn.active span {
 			color: #dbe9f8;
 		}
+		.show-all {
+			font: inherit;
+			font-size: 13px;
+			margin-top: 4px;
+			padding: 4px 12px;
+			border: 1px solid #1772d0;
+			border-radius: 14px;
+			background: #fff;
+			color: #1772d0;
+			cursor: pointer;
+		}
 	</style>
 	<script>
 		document.addEventListener('DOMContentLoaded', function () {
+			var PREVIEW = 3;
 			var btns = document.querySelectorAll('.topic-btn');
 			var rows = document.querySelectorAll('#all-pubs table.pub');
 			var years = document.querySelectorAll('#all-pubs .pub-year');
+			var more = document.getElementById('show-all-pubs');
+			var topic = 'all', expanded = false;
+			function render() {
+				var shownYears = {}, n = 0, total = 0;
+				rows.forEach(function (r) {
+					var match = topic === 'all' || r.getAttribute('data-topics').split(' ').indexOf(topic) >= 0;
+					if (match) total++;
+					var show = match && (expanded || n < PREVIEW);
+					if (show) {
+						n++; shownYears[r.getAttribute('data-year')] = true;
+						var v = r.querySelector('video');
+						if (v && v.paused) { var p = v.play(); if (p) p.catch(function () {}); }
+					}
+					r.style.display = show ? '' : 'none';
+				});
+				years.forEach(function (y) {
+					y.style.display = shownYears[y.getAttribute('data-year')] ? '' : 'none';
+				});
+				more.style.display = total > PREVIEW ? '' : 'none';
+				more.textContent = expanded ? 'Show less' : 'Show all ' + total + ' publications';
+			}
 			btns.forEach(function (b) {
 				b.addEventListener('click', function () {
-					var t = b.getAttribute('data-topic');
+					topic = b.getAttribute('data-topic');
+					expanded = false;
 					btns.forEach(function (x) { x.classList.toggle('active', x === b); });
-					var shownYears = {};
-					rows.forEach(function (r) {
-						var show = t === 'all' || r.getAttribute('data-topics').split(' ').indexOf(t) >= 0;
-						r.style.display = show ? '' : 'none';
-						if (show) shownYears[r.getAttribute('data-year')] = true;
-					});
-					years.forEach(function (y) {
-						y.style.display = shownYears[y.getAttribute('data-year')] ? '' : 'none';
-					});
+					render();
 				});
 			});
+			more.addEventListener('click', function () {
+				expanded = !expanded;
+				render();
+				if (!expanded) document.querySelector('.topic-bar').scrollIntoView({block: 'center'});
+			});
+			render();
 		});
 	</script>
 </head>
@@ -872,6 +904,7 @@
         </td>
       </tr></tbody></table>
       </div>
+      <p style="padding:0 20px;"><button id="show-all-pubs" class="show-all"></button></p>
 
 
 </html>
