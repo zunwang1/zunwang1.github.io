@@ -261,6 +261,10 @@ h3::before{content:counter(fd);display:flex;align-items:center;justify-content:c
 .pg.end .cks u{border-color:transparent;opacity:1;transition:border-color 0s calc(var(--i)*70ms)}.pg.end .cks u::after{opacity:1;transition:opacity 0s calc(var(--i)*70ms)}.pg.end .cks .n{color:var(--bad);font-weight:650;background:color-mix(in srgb,var(--bad) 11%,transparent);transition:color 0s calc(var(--i)*70ms),background 0s calc(var(--i)*70ms)}
 .jv{margin:9px 0 0;font-size:14.5px;font-weight:650;color:var(--bad);opacity:0}.pg.end .jv{opacity:1;transition:opacity .2s 1.05s}
 @media (max-width:600px){#fig4 .jg{grid-template-columns:1fr;gap:10px}.cks{font-size:14px}.cks .two{column-gap:4px}}
+.jf .jc,.jf .jo>div,#fig4 .cks{transition:opacity .3s,background .3s,border-color .3s,color .3s,box-shadow .3s}
+.jf[data-s="1"] .jc:not(.c1),.jf[data-s="2"] .jc.c3,.jf[data-s]:not([data-s="4"]) .jo>div,.jf[data-s="4"] .jo>.ok{opacity:.45}
+.jf[data-s="1"] .c1,.jf[data-s="2"] .c2,.jf[data-s="3"] .c3{background:color-mix(in srgb,var(--state) 20%,var(--surface));border-color:var(--state);box-shadow:0 0 0 1px var(--state)}
+.jf[data-s="4"] .jo>.bad{background:var(--bad);border-color:var(--bad);color:var(--surface)}#fig4[data-s="1"] .cks{opacity:.25}#fig4[data-s="2"] .cks{border-color:var(--state)}
 </style>
 </head>
 <body>
@@ -304,11 +308,11 @@ h3::before{content:counter(fd);display:flex;align-items:center;justify-content:c
 
 <p class="capq" data-toc="Evaluation">How do we evaluate a video?</p>
 <div class="jf" role="img" aria-label="Task input, then the rubric, then the judge reviews the clip, then strict pass if all checks pass or fail if any check fails">
-<div class="jc in"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3.5"/><circle cx="11" cy="12.5" r="2.4"/><path d="M3.5 23.5l7-6 4.5 4 6.5-7 7 7.5"/></svg><b>Task input</b><span>First frame<br>+ instruction</span></div>
+<div class="jc in c1"><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3.5"/><circle cx="11" cy="12.5" r="2.4"/><path d="M3.5 23.5l7-6 4.5 4 6.5-7 7 7.5"/></svg><b>Task input</b><span>First frame<br>+ instruction</span></div>
 <i class="ja"></i>
-<div class="jc"><svg viewBox="0 0 32 32"><path d="M3 8l2.6 2.6L10 5.6M3 17l2.6 2.6 4.4-5M3 26l2.6 2.6 4.4-5M15 8.5h14M15 17.5h14M15 26.5h14"/></svg><b>Set the rubric</b><span>Usually 11 to 16 checks,<br>set before viewing clips</span></div>
+<div class="jc c2"><svg viewBox="0 0 32 32"><path d="M3 8l2.6 2.6L10 5.6M3 17l2.6 2.6 4.4-5M3 26l2.6 2.6 4.4-5M15 8.5h14M15 17.5h14M15 26.5h14"/></svg><b>Set the rubric</b><span>Usually 11 to 16 checks,<br>set before viewing clips</span></div>
 <i class="ja"></i>
-<div class="jc"><svg viewBox="0 0 32 32"><rect x="2.5" y="5" width="27" height="22" rx="4"/><path class="s" d="M13 11.2v9.6l8-4.8z"/></svg><b>Review the clip</b><span>Gemini 4 Hydrogen<br>answers every check</span></div>
+<div class="jc c3"><svg viewBox="0 0 32 32"><rect x="2.5" y="5" width="27" height="22" rx="4"/><path class="s" d="M13 11.2v9.6l8-4.8z"/></svg><b>Review the clip</b><span>Gemini 4 Hydrogen<br>answers every check</span></div>
 <i class="jk"><u></u></i>
 <div class="jo"><div class="ok"><svg viewBox="0 0 20 20"><path d="M3 10.8l4.6 4.7L17 5"/></svg><b>Strict pass</b><span>All checks pass</span></div><div class="bad"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg><b>Fail</b><span>Any check fails</span></div></div>
 </div>
@@ -398,7 +402,8 @@ h3::before{content:counter(fd);display:flex;align-items:center;justify-content:c
 
 <h2>Discussion</h2>
 <p>The best video models today usually act on the right object and keep the scene steady. What they still miss is the change itself: bringing it to the stated end state, and keeping track of it as the clip goes on. Better prompts help more with the first than with the second.</p>
-<p>This suggests that training and evaluation should look at whether the resulting state is right, not only at whether the clip looks right. It also suggests that models need a clearer record of the current state, so that they can catch a mistake before building on it and follow instructions that refer back to it. The gap is widest for causal models, which are also the natural fit for interactive world models, so progress there may matter most. We hope StateShift helps measure it.</p>
+<p>This matters beyond the clips themselves. For a world model, every predicted state becomes the starting point for what happens next. In planning or embodied decision-making, one wrong state can mislead every decision that follows: a robot that imagines filling the left pot, when the soil went into another one, will plan its next action around a pot that is still empty. We see a small version of this in our multi-stage tasks, where early mistakes often carry into later stages. Such errors are also easy to overlook, because the video can still look right.</p>
+<p>This suggests that training and evaluation should look at whether each state is right, not only at whether the clip looks right. It also suggests that models need a clearer record of the current state, so that they can catch a mistake before building on it. The gap is widest for causal models, which are also the natural fit for interactive world models, so progress there may matter most. We hope StateShift helps measure it.</p>
 
 <h2>Citation</h2>
 <div class="bib"><button class="btn" type="button" id="bibc">Copy</button><pre id="bibt">@misc{wang2026stateshift,
@@ -659,7 +664,17 @@ $('bibc').onclick=async()=>{const b=$('bibc'),t=$('bibt').textContent;let ok=tru
   return {bar,load,start(){const me=++run;wait=true;load();box.classList.remove('run','end');at.forEach(e=>e.classList.remove('on'));Promise.all(vs.map(ready)).then(()=>{if(me!==run)return;wait=false;vs.forEach(v=>{v.currentTime=0;v.play().catch(()=>{})})})},
    resume(){if(vs[0].ended||!vs[0].src){this.start();return}++run;wait=false;vs.slice(1).forEach(v=>v.currentTime=vs[0].currentTime);vs.forEach(v=>v.play().catch(()=>{}))},stop(){run=0;vs.forEach(v=>v.pause())}}}
  const seen=(el,on,off,th)=>new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?on():off()),{threshold:th}).observe(el);
- document.querySelectorAll('.pg').forEach(b=>{const p=pair(b,+b.dataset.end,()=>p.start());seen(b,()=>p.resume(),()=>p.stop(),.3)});
+ const jf=document.querySelector('.jf'),fb=document.querySelector('#fig4 .pg'),flow=jf&&fb&&!still;
+ document.querySelectorAll('.pg').forEach(b=>{if(flow&&b===fb)return;const p=pair(b,+b.dataset.end,()=>p.start());seen(b,()=>p.resume(),()=>p.stop(),.3)});
+ // Figure 3: task, rubric (first frame held), then the clip is reviewed, then the result; the flow chart above follows
+ if(flow){const v=fb.querySelector('video'),END=+fb.dataset.end,f4=document.getElementById('fig4'),on=new Set();let T=[],pre=false;
+  const set=n=>{jf.dataset.s=f4.dataset.s=n},clear=()=>{T.forEach(clearTimeout);T=[]},p=pair(fb,END,()=>{clear();set(4);T=[setTimeout(begin,1300)]});
+  function begin(){clear();pre=true;v.pause();v.currentTime=0;fb.classList.remove('run','end');p.load();set(1);T=[setTimeout(()=>set(2),1200),setTimeout(()=>{pre=false;p.start()},2700)]}
+  const sync=()=>{if(pre)return;if(v.currentTime<END-.05){clear();set(3)}else if(f4.dataset.s!=='4'&&!T.length)T=[setTimeout(()=>{T=[];set(4)},1100)]};
+  v.addEventListener('play',()=>{if(pre){pre=false;clear()}sync()});v.addEventListener('timeupdate',()=>{if(!v.seeking)sync()});v.addEventListener('seeked',sync);
+  const go=()=>pre||v.ended||!v.currentTime?begin():p.resume(),off=()=>{clear();p.stop()};
+  seen(jf,()=>{const n=on.size;on.add(jf);if(!n)go()},()=>{on.delete(jf);if(!on.size)off()},.3);
+  seen(fb,()=>{const n=on.size,w=on.has(jf);on.add(fb);if(!n)go();else if(w&&innerWidth<700)begin()},()=>{on.delete(fb);if(!on.size)off()},.3)}
  const tz=document.querySelector('#fig1 .tz'),tp=pair(tz,7,()=>tp.start());tz.querySelectorAll('video').forEach(v=>{v.loop=false});seen(tz,()=>tp.resume(),()=>tp.stop(),.25);
  document.querySelectorAll('.caps>div').forEach(c=>{const sl=[...c.querySelectorAll('.sl')],th=[...c.querySelectorAll('.ths button')];let cur=0,auto=!still,vis=false;
   const ps=sl.map(s=>{const p=pair(s,5,()=>auto?go(cur+1):p.start());return p});
