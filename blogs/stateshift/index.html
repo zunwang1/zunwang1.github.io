@@ -264,7 +264,7 @@ h3::before{content:counter(fd);display:flex;align-items:center;justify-content:c
 .jf[data-s="1"] .jc:not(.c1),.jf[data-s="2"] .jc.c3,.jf[data-s]:not([data-s="4"]) .jo>div,.jf[data-s="4"] .jo>.ok{opacity:.45}
 .jf[data-s="1"] .c1,.jf[data-s="2"] .c2,.jf[data-s="3"] .c3{background:color-mix(in srgb,var(--state) 20%,var(--surface));border-color:var(--state);box-shadow:0 0 0 1px var(--state)}
 .jf[data-s="4"] .jo>.bad{background:var(--bad);border-color:var(--bad);color:var(--surface)}#fig4[data-s="1"] .cks{opacity:.25}#fig4[data-s="2"] .cks{border-color:var(--state)}
-.ct{white-space:nowrap}.ct a{color:var(--kling);text-decoration:none}.ct a:hover{text-decoration:underline}.lbd td.mn .ct{font-size:.85em;font-weight:400;color:var(--t2)}.refs{list-style:none;margin:12px 0 0;padding:0;font-size:13px;line-height:1.5;color:var(--t2)}.refs li{margin:0 0 8px;overflow-wrap:anywhere;scroll-margin-top:24px}.refs li:target{background:var(--accent-bg);border-radius:4px}.refs a{color:var(--kling);text-decoration:none}.refs a:hover{text-decoration:underline}
+.ct{white-space:nowrap}.ct a{color:var(--kling);text-decoration:none}.ct a:hover{text-decoration:underline}.lbd td.mn .ct{font-size:.85em;font-weight:400;color:var(--t2)}#refs{margin-top:28px}.refs{list-style:none;margin:4px 0 14px;padding:0;font-size:13px;line-height:1.5;color:var(--t2)}.refs li{margin:0 0 8px;overflow-wrap:anywhere;scroll-margin-top:24px}.refs li:target{background:var(--accent-bg);border-radius:4px}.refs a{color:var(--kling);text-decoration:none}.refs a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -413,7 +413,7 @@ h3::before{content:counter(fd);display:flex;align-items:center;justify-content:c
   year   = {2026},
   note   = {Blog post, URL https://zunwang1.github.io/blogs/stateshift}
 }</pre></div>
-<h2>References</h2>
+<details class="fold" id="refs"><summary>References</summary>
 <ol class="refs">
 <li id="ref-1">[1] Tim Brooks, Bill Peebles, Connor Holmes, Will DePue, Yufei Guo, Li Jing, David Schnurr, Joe Taylor, Troy Luhman, Eric Luhman, et al. Video Generation Models as World Simulators. OpenAI technical report, 2024. URL <a href="https://openai.com/index/video-generation-models-as-world-simulators/">https://openai.com/index/video-generation-models-as-world-simulators/</a>.</li>
 <li id="ref-2">[2] Sherry Yang, Yilun Du, Kamyar Ghasemipour, Jonathan Tompson, Leslie Kaelbling, Dale Schuurmans, and Pieter Abbeel. Learning Interactive Real-World Simulators. In <i>International Conference on Learning Representations (ICLR)</i>, 2024. URL <a href="https://arxiv.org/abs/2310.06114">https://arxiv.org/abs/2310.06114</a>.</li>
@@ -455,6 +455,9 @@ h3::before{content:counter(fd);display:flex;align-items:center;justify-content:c
 <li id="ref-38">[38] Tianwei Yin, Qiang Zhang, Richard Zhang, William T. Freeman, Fredo Durand, Eli Shechtman, and Xun Huang. From Slow Bidirectional to Fast Autoregressive Video Diffusion Models. In <i>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>, 2025. URL <a href="https://arxiv.org/abs/2412.07772">https://arxiv.org/abs/2412.07772</a>.</li>
 <li id="ref-39">[39] Xun Huang, Zhengqi Li, Guande He, Mingyuan Zhou, and Eli Shechtman. Self Forcing: Bridging the Train-Test Gap in Autoregressive Video Diffusion. In <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2025. URL <a href="https://arxiv.org/abs/2506.08009">https://arxiv.org/abs/2506.08009</a>.</li>
 </ol>
+</details>
+<script>(()=>{const R=document.getElementById('refs');document.addEventListener('click',e=>{if(e.target.closest('a[href^="#ref-"]'))R.open=true},true);
+const h=()=>{if(/^#ref-\d+$/.test(location.hash)){R.open=true;document.querySelector(location.hash).scrollIntoView()}};addEventListener('hashchange',h);h()})()</script>
 </main>
 <div id="tip"></div>
 <div id="modal"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="mt" class="sans" style="font-size:14px"></b><button class="btn" onclick="closeM()">Close<span class="hv">&nbsp;(Esc)</span></button></div><video id="mv" controls muted playsinline></video><div id="mpair" class="mpair"></div><div class="prompt" id="mp"></div></div></div>
